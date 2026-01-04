@@ -1,0 +1,176 @@
+<HTML> 
+<HEAD>
+<TITLE> THE ARISTOCATS </TITLE>
+<style>
+        body { 
+            margin: 40px;
+            background-image: url("3.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+    </style>
+<H1 class="white-text center"> THE ARISTOCATS </H1> <HR>
+</HEAD>
+<BODY>
+<div class="container">
+    <img src="aristocats.jpeg">
+    <H2 class="white-text"> <B> Duration: </B> 1h18m | 1970 | PG | IMDb rating: 7.1/10  <BR> <BR> With the help of a smooth talking tomcat, a family of Parisian felines set to inherit a fortune from their owner try to make it back home after a jealous butler kidnaps them and leaves them in the country.</H2>
+    
+
+</div>
+<HR>
+<H3 class="white-text"> <B> <U> The Aristocats </U> </B> The Aristocats is a 1970 American animated musical comedy film produced by Walt Disney Productions. Set in Paris in 1910, The Aristocats follows Duchess, a refined mother cat, and her three kittens—Berlioz, Marie, and Toulouse—who live a life of luxury with a wealthy former opera singer. Cultured, musical, and elegant, the feline family enjoys a comfortable existence until unexpected circumstances force them out of their familiar world. Along their journey, they meet Thomas O’Malley, a street-smart but kindhearted alley cat who introduces them to a very different side of Paris. As the cats navigate adventures beyond their pampered home, they encounter colorful characters, lively music, and lessons about friendship, family, and belonging. Filled with charm, humor, and memorable songs, this animated classic celebrates the joy of music, the warmth of found family, and the idea that everyone deserves a place to call home. </H3>
+<HR>
+<H2 class="white-text"> <U>  Director: </U> </H2> 
+<H3 class="white-text"> Wolfgang Reitherman </H3>
+<BR> 
+<H2 class="white-text"> <U>  Writers: </U> </H2> 
+<H3 class="white-text"> Larry Clemmons </H3>
+<H3 class="white-text"> Vance Gerry </H3>
+<H3 class="white-text"> Ken Anderson </H3>
+<BR>
+<H2 class="white-text"> <U>  Starring: </U> </H2> 
+<H3 class="white-text"> Phil Harris </H3>
+<H3 class="white-text"> Eva Gabor </H3>
+<H3 class="white-text"> Sterling Holloway </H3>
+<BR>
+<HR>
+<h2 class="white-text"><u>Trailer:</u></h2>
+
+<div class="video-container">
+  <video id="myVideo" width="640" height="360">
+    <source src="The Aristocats： Special Edition.mp4" type="video/mp4">
+    Το πρόγραμμα περιήγησής σας δεν υποστηρίζει το βίντεο.
+  </video>
+
+  <!-- Progress bar πάνω από όλα -->
+  <div class="progress-container">
+    <label class="white-text">Progress:</label>
+    <input type="range" id="progressBar" min="0" max="100" value="0">
+  </div>
+
+  <!-- Controls κάτω από το progress bar -->
+  <div class="controls">
+    <button onclick="playVideo()">Play</button>
+    <button onclick="pauseVideo()">Pause</button>
+    <button onclick="muteVideo()">Mute/Unmute</button>
+    <button onclick="toggleFullScreen()">Fullscreen</button>
+
+    <!-- Volume slider δίπλα από τα κουμπιά -->
+    <label class="white-text">Volume:
+      <input type="range" id="volumeControl" min="0" max="1" step="0.1" value="1">
+    </label>
+  </div>
+</div>
+
+<style>
+  /* Container του βίντεο */
+  .video-container {
+    width: 640px;
+    position: relative;
+    margin-top: 10px;
+    background-color: black;
+    padding: 10px;
+  }
+
+  /* Progress bar πάνω από όλα */
+  .progress-container {
+    margin-top: 5px;
+    margin-bottom: 10px;
+  }
+
+  /* Controls κάτω από progress bar */
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  button {
+    margin-right: 5px;
+  }
+
+  input[type="range"] {
+    vertical-align: middle;
+  }
+
+  /* Λευκά γράμματα για labels */
+  .white-text {
+    color: white;
+    font-weight: bold;
+  }
+
+  /* Κάνουμε τον slider του ήχου και progress πιο εμφανή */
+  #progressBar, #volumeControl {
+    width: 200px;
+  }
+</style>
+
+<script>
+const video = document.getElementById("myVideo");
+const progressBar = document.getElementById("progressBar");
+const volumeControl = document.getElementById("volumeControl");
+
+// Play / Pause / Mute / Volume
+function playVideo() {
+  video.play();
+}
+
+function pauseVideo() {
+  video.pause();
+}
+
+function muteVideo() {
+  video.muted = !video.muted;
+}
+
+volumeControl.addEventListener('input', () => {
+  video.volume = volumeControl.value;
+});
+
+// Fullscreen
+function toggleFullScreen() {
+  if (video.requestFullscreen) {
+    video.requestFullscreen();
+  } else if (video.webkitRequestFullscreen) { /* Safari */
+    video.webkitRequestFullscreen();
+  } else if (video.msRequestFullscreen) { /* IE11 */
+    video.msRequestFullscreen();
+  }
+}
+
+// Update progress bar while playing
+video.addEventListener('timeupdate', () => {
+  const value = (100 / video.duration) * video.currentTime;
+  progressBar.value = value;
+});
+
+// Seek video when slider is moved
+progressBar.addEventListener('input', () => {
+  video.currentTime = video.duration * (progressBar.value / 100);
+});
+</script>
+<style>
+  .white-text {
+    color: white;
+  }
+</style>
+<style>
+  .center {
+    text-align: center;
+  }
+</style>
+<style>
+  body {
+    margin: 100px;   
+  }
+</style>
+<style>
+.container {
+    display: flex;           
+    align-items: flex-start; 
+    gap: 20px;              
+}
+</style>
+</BODY>
+</HTML>
